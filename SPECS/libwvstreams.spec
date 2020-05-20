@@ -1,6 +1,6 @@
 Name: libwvstreams
 Version: 4.6.1
-Release: 11%{?dist}
+Release: 12%{?dist}
 Summary: WvStreams is a network programming library written in C++
 Source: http://wvstreams.googlecode.com/files/wvstreams-%{version}.tar.gz
 #fixed multilib issue (bug #192717)
@@ -17,6 +17,7 @@ Patch5: wvstreams-4.6.1-gcc.patch
 # fix missing unistd.h header for gcc 4.7
 Patch6: wvstreams-4.6.1-gcc47.patch
 Patch7: wvstreams-4.6.1-magic.patch
+Patch8: wvstreams-4.6.1-fix-stack-size.patch
 URL: https://code.google.com/p/wvstreams/
 Group: System Environment/Libraries
 BuildRequires: openssl-devel, pkgconfig, zlib-devel, readline-devel, dbus-devel
@@ -53,6 +54,7 @@ doing network applications development. This package contains static libraries.
 %patch5 -p1 -b .gcc
 %patch6 -p1 -b .gcc47
 %patch7 -p1 -b .magic
+%patch8 -p1 -b .fix-stack-size
 
 %build
 
@@ -114,6 +116,10 @@ popd
 %postun -p /sbin/ldconfig
 
 %changelog
+* Tue Mar  3 2020 Jaroslav Škarvada <jskarvad@redhat.com> - 4.6.1-12
+- Fixed stack size
+  Resolves: rhbz#1551334
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 4.6.1-11
 - Mass rebuild 2014-01-24
 
